@@ -1,0 +1,44 @@
+export const FRAGMENTS = [
+  {
+    id: 1,
+    src: '/images/photo 1.png',
+    caption: 'Ce regard-là.\nMalade, mais continue\nJe suis si fiere de toi',
+    rotation: -3,
+    label: 'Maya',
+  },
+  {
+    id: 2,
+    src: '/images/photo 2.jpg',
+    caption: 'Tu faisais semblant d\'être blasée.\nMais je t\'ai vue sourire après.',
+    rotation: 2,
+    label: 'Quelque part',
+  },
+  {
+    id: 3,
+    src: '/images/photo 3.jpeg',
+    caption: 'Une nuit comme ça.\nOn sait pas pourquoi c\'était bien.\nOn sait juste que ça l\'était.',
+    rotation: -1,
+    label: 'Nuit',
+  },
+  {
+    id: 4,
+    src: '/images/photo 4.jpg',
+    caption: 'Ce jour là\ntu voulais me garder infiniment.',
+    rotation: 3,
+    label: 'Silences',
+  },
+  {
+    id: 5,
+    src: '/images/photo 5.jpeg',
+    caption: 'Une basket blanche, une sandale.\nMême dans les détails, tu fais à ta façon.',
+    rotation: -2,
+    label: 'Détails',
+  },
+  {
+    id: 6,
+    src: '/images/photo 6.jpg',
+    caption: 'Cette photo résume ton regard\nquand tu prétends aller bien.',
+    rotation: 1,
+    label: 'Introspection',
+  },
+]
