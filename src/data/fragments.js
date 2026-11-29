@@ -8,10 +8,10 @@ export const FRAGMENTS = [
   },
   {
     id: 2,
-    src: '/images/photo 2.jpg',
-    caption: 'Tu faisais semblant d\'être blasée.\nMais je t\'ai vue sourire après.',
+    src: '/images/photo 7.jpeg',
+    caption: "Tu caches ton visage comme toujours.\nMais contre moi, tu n'as plus rien à prétendre.",
     rotation: 2,
-    label: 'Quelque part',
+    label: 'Introspection',
   },
   {
     id: 3,
