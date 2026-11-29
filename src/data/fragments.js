@@ -36,9 +36,9 @@ export const FRAGMENTS = [
   },
   {
     id: 6,
-    src: '/images/photo 6.jpg',
-    caption: 'Cette photo résume ton regard\nquand tu prétends aller bien.',
+    src: '/images/photo 8.jpeg',
+    caption: "L'IA a juste pris un peu d'avance.\nPas encore mariés, mais ça ressemble tellement à nous.",
     rotation: 1,
-    label: 'Introspection',
+    label: 'Demain',
   },
 ]
