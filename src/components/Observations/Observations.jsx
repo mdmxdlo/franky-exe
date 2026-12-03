@@ -56,6 +56,8 @@ export default function Observations() {
 
   return (
     <section
+      id="observation"
+      ref={sectionRef}
       className="relative section-padding"
       style={{ background: 'var(--fumee)' }}
     >

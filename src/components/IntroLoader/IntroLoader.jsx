@@ -15,6 +15,21 @@ export default function IntroLoader({ onComplete }) {
   const [lineIndex, setLineIndex] = useState(0)
   const [allDone, setAllDone] = useState(false)
   const mountedRef = useRef(true)
+  const exitingRef = useRef(false)
+
+  const exitLoader = () => {
+    if (exitingRef.current || !mountedRef.current) return
+    exitingRef.current = true
+    gsap.to(containerRef.current, {
+      opacity: 0,
+      y: -16,
+      duration: 0.9,
+      ease: 'power3.inOut',
+      onComplete: () => {
+        if (mountedRef.current) onComplete()
+      },
+    })
+  }
 
   useEffect(() => {
     mountedRef.current = true
@@ -55,19 +70,21 @@ export default function IntroLoader({ onComplete }) {
   useEffect(() => {
     if (!allDone) return
     const timeout = setTimeout(() => {
-      if (!mountedRef.current) return
-      gsap.to(containerRef.current, {
-        opacity: 0,
-        y: -16,
-        duration: 1.4,
-        ease: 'power3.inOut',
-        onComplete: () => {
-          if (mountedRef.current) onComplete()
-        },
-      })
+      exitLoader()
     }, 1200)
     return () => clearTimeout(timeout)
   }, [allDone, onComplete])
+
+  // Allow skipping with Escape or Enter
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        exitLoader()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   return (
     <div
@@ -131,6 +148,26 @@ export default function IntroLoader({ onComplete }) {
             </motion.div>
           )}
         </div>
+
+        {/* Subtle skip button */}
+        <button
+          type="button"
+          onClick={exitLoader}
+          className="text-mono mt-10 transition-colors duration-300"
+          style={{
+            fontSize: '0.6rem',
+            letterSpacing: '0.2em',
+            color: 'rgba(184,193,204,0.28)',
+            textTransform: 'uppercase',
+            background: 'transparent',
+            border: 'none',
+            cursor: 'pointer',
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(245,243,239,0.7)' }}
+          onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(184,193,204,0.28)' }}
+        >
+          Passer →
+        </button>
       </div>
     </div>
   )

@@ -45,6 +45,7 @@ export default function MindInterface() {
 
   return (
     <section
+      id="interface"
       ref={sectionRef}
       className="relative section-padding"
       style={{ background: 'var(--noir)' }}

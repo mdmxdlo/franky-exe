@@ -4,6 +4,9 @@ import Lenis from 'lenis'
 import { gsap } from './utils/gsap'
 
 import GrainOverlay from './components/ui/GrainOverlay'
+import AmbientAudio from './components/ui/AmbientAudio'
+import ChapterIndicator from './components/ui/ChapterIndicator'
+import CursorGlow from './components/ui/CursorGlow'
 import IntroLoader from './components/IntroLoader/IntroLoader'
 import Hero from './components/Hero/Hero'
 import Observations from './components/Observations/Observations'
@@ -41,10 +44,31 @@ export default function App() {
     }
   }, [])
 
+  const handleNavigate = (id) => {
+    const target = document.getElementById(id)
+    if (!target) return
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { duration: 1.4 })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <>
       {/* Film grain overlay — always on top */}
       <GrainOverlay />
+
+      {/* Subtle cursor glow (desktop) */}
+      <CursorGlow />
+
+      {/* Ambient audio toggle & chapter navigation */}
+      {loaderComplete && (
+        <>
+          <AmbientAudio />
+          <ChapterIndicator onNavigate={handleNavigate} />
+        </>
+      )}
 
       {/* Intro loader */}
       <AnimatePresence>

@@ -77,6 +77,7 @@ export default function Contradictions() {
 
   return (
     <section
+      id="contradictions"
       ref={sectionRef}
       className="relative section-padding"
       style={{ background: 'var(--fumee)' }}
@@ -106,7 +107,7 @@ export default function Contradictions() {
               textTransform: 'uppercase',
             }}
           >
-            Contradictions
+            03 — Contradictions
           </p>
           <h2
             style={{

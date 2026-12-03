@@ -44,6 +44,7 @@ export default function QuietUniverse() {
 
   return (
     <section
+      id="univers"
       ref={sectionRef}
       className="relative overflow-hidden flex items-center justify-center text-center section-padding"
       style={{ minHeight: '90vh', background: 'var(--fumee)' }}
